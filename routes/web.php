@@ -1,23 +1,20 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('dashboard'); 
-})->name('dashboard');
+    return view('welcome');
+});
 
-Route::get('/kel-cabang', function () {
-    return view('kelolaCabang.index'); 
-})->name('cabang');
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::get('/kel-pegawai', function () {
-    return view('kelolaPegawai.index'); 
-})->name('pegawai');
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
-Route::get('/stok-barang', function () {
-    return view('stokBarang.index'); 
-})->name('stok-barang');
-
-Route::get('/laporan', function () {
-    return view('laporan.index'); 
-})->name('laporan');
+require __DIR__.'/auth.php';
